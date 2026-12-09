@@ -28,7 +28,7 @@
 
 % EDIT: Added required Abstract environment below \maketitle and before the main text.
 \begin{abstract}
-% TODO: Write a one-paragraph abstract (tl;dr) summarizing your main research question and final conclusions.
+We want to be able to detect when motorsport drivers (particularly Formula 1) hit the gas, the brakes, or the steering too hard. Often if they go too aggresively, they can go particularly slow through that specific corner by losing grip and going off the fastest path. We have decided to use the (unscented) Kalman filter to see if we can predict where the car should be, and compare it to where it actually ends up. We will also cluster performances in a corner to see if we can just glean out answers that way.
 \end{abstract}
 
 % EDIT: Renamed section from "Problem Overview \& Motivation" to "Problem Statement and Motivation" to match guidelines.
@@ -64,12 +64,11 @@ While we have chosen to use a Kalman Filter for anomaly detection in this projec
 % EDIT: Added required "Data" section. Content below was consolidated from the old "Mathematical Formulation" and "Project Deliverables & Execution Plan" sections.
 \section{Data}
 % EDIT: Pulled the FastF1 dataset description from the old "Data Representation & Feature Space" subsection and added an inline citation to the FastF1 repository.
-Our data comes from the FastF1 dataset, which contains actual telemetry data from actual F1 races \cite{fastf1}.
+Our data comes from the FastF1 dataset, which contains actual telemetry data from actual F1 races \cite{fastf1}. This dataset is accessed directly from the Formula 1 website. It uses official telemetry sensors from the FIA (the governing body of Formula 1), and interpolates data if there's ever a break. As far as we could tell, there were no data entries that contained ``NA'', no blank entries, and nothing that seemed out of the ordinary. That is to say, this is a very clean, very polished dataset that all cars are required to help supply, and as such, it is fit for a project such as this.
 
 % EDIT: Moved this paragraph from item 1 ("Data Cleaning and Data Engineering") of the old "Project Deliverables & Execution Plan" section.
-The data from our dataset is already extremely clean and thorough, so there was not much cleaning to do. We did have to engineer a $\Delta t$ feature for each row as input for the Kalman Filter, as well as an ``actual next position'' feature, which was essentially just the next row's position. We also trimmed down the data to one race and one corner.
+That being said, there was not much cleaning to do. We did have to engineer a $\Delta t$ feature for each row as input for the Kalman Filter, as well as an ``actual next position'' feature, which was essentially just the position found in the next row (0.2 seconds later). We also trimmed down the data to one race and one corner for simplicity.
 
-% TODO: Discuss the reliability, suitability, and size/richness of the FastF1 dataset for answering your research question.
 % TODO: Explicitly explain how you handled train-test-validation splits for this sequential/time-series data, how you prevented data leakage, and how you handled any missing data (with justifications for your choices).
 
 % EDIT: Added required "Methods" section. Consolidated content from the old "Problem Overview & Motivation", "Mathematical Formulation", and "Project Deliverables & Execution Plan" sections.
