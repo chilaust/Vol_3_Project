@@ -46,7 +46,7 @@ We are trying to use telemetry data of an F1 car to detect occurrences of (and l
     \label{fig:image1}
 \end{figure}
 
-We have opted to focus on a single corner of a single circuit (Silverstone) so that the Kalman filter won't have to try to generalize to a whole bunch of turns. We've specifically cherry-picked a ``difficult'' corner to hopefully find a lot of anomalies.
+We have opted to focus on a single corner of a single circuit (turn 7 of Silverstone) so that the Kalman filter won't have to try to generalize to a every possible turn. We've specifically cherry-picked a ``difficult'' corner to hopefully find a lot of anomalies.
 
 % EDIT: Wrapped image2.png in a proper figure environment with a caption and label instead of display math \[ ... \].
 % NOTE ON GRAPHICS: Same as above—export as a 300+ dpi PDF at the exact desired dimensions and remove width=8cm.
@@ -74,7 +74,7 @@ That being said, there was not much cleaning to do. We did have to engineer a $\
 % EDIT: Added required "Methods" section. Consolidated content from the old "Problem Overview & Motivation", "Mathematical Formulation", and "Project Deliverables & Execution Plan" sections.
 \section{Methods}
 % EDIT: Moved this paragraph here from the old "Problem Overview & Motivation" section.
-Because we have neither access to steering angle nor extremely accurate data, we've decided to detect anomalies using a non-linear version of a Kalman Filter. Essentially, given a car's position, speed, and throttle, we will use a Kalman Filter to predict its position in about 0.2 seconds (which is how often our dataset collects data). Using this prediction, we can then flag occurrences of anomalies (such as cars going too deep into the curve, as an example of understeer) using a Gaussian process. Once we have a bunch of anomalies, we can cluster them and sort them to be more specific.
+Because we have neither access to steering angle nor extremely accurate data, we've decided to detect anomalies using a non-linear version of a Kalman Filter. Essentially, given a car's position, speed, and throttle, we will use a Kalman Filter to predict its position in about 0.2 seconds (which is how often our dataset collects data). Using this prediction, we can then flag occurrences of anomalies (such as cars going too deep into the curve, as an example of understeer) using a Gaussian process. Once we have identified some anomalies, we can cluster and sort them to be more specific.
 
 % EDIT: Moved "Data Representation & Feature Space" subsection here from the old "Mathematical Formulation" section.
 \subsection{Data Representation \& Feature Space}
