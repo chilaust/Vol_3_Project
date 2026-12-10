@@ -1,12 +1,14 @@
 # Run after scores_df exists (paste into a notebook cell, or: %run -i cluster_laps.py)
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
-from pathlib import Path
-scores_df = pd.read_csv(Path(__file__).parent / "scores.csv")
+
+scores_df = pd.read_csv(Path(__file__).resolve().parent.parent / "data" / "scores_anomalies" / "scores.csv")
+
 XY = ["z_X", "z_Y"]
 grid = np.linspace(0, 1, 50)   # common positions through the corner
 
@@ -55,6 +57,13 @@ print(f"Clustered {len(lap_df)} laps, skipped {skipped} partial laps")
 print("Silhouette by k:", {k: round(v, 2) for k, v in scores.items()})
 print(lap_df["cluster"].value_counts().sort_index())
 print(lap_df.groupby("cluster")[features + ["mean_log_nis"]].mean().T.round(2))
+
+# share of points per lap that the Kalman filter flagged
+rate = (scores_df.assign(anomaly=scores_df["nis"] > 7.81)
+        .groupby(["driver", "lap_number"])["anomaly"].mean().rename("anomaly_rate"))
+lap_df = lap_df.join(rate, on=["driver", "lap_number"])
+print(lap_df.groupby("cluster")["anomaly_rate"].mean().round(3))
+lap_df.to_csv(Path(__file__).resolve().parent / "lap_clusters.csv", index=False)
 
 fig, axes = plt.subplots(3, 1, figsize=(9, 9), sharex=True)
 for ax, c in zip(axes, ["speed", "throttle", "brake"]):
