@@ -89,7 +89,22 @@ Because we have neither access to steering angle nor extremely accurate data, we
 % EDIT: Moved items 2 and 3 from the old "Project Deliverables & Execution Plan" section here and converted them into a subsection for your modeling pipeline.
 \subsection{Model Implementation}
 \begin{enumerate}
-    \item \textbf{Create $F_x$ for the Kalman Filter:} The Kalman filter requires a basic function $F_x$ that is based on physical systems for its prediction. Since motion in a turn is a fairly non-linear path, we've opted to use the Unscented Kalman Filter, which uses a non-linear $F_x$. We found $F_x$ by doing expectation maximization.
+    \item \textbf{Create $F_x$ for the Kalman Filter:} The Kalman filter requires a basic function $F_x$ that is based on physical systems for its prediction. Since motion in a turn is a fairly non-linear path, we've opted to use the Unscented Kalman Filter, which uses a non-linear $F_x$. We defined $F_x$ as follows:
+
+    \[
+        F_x\left( \begin{bmatrix}
+            \mathbf{x_k} \\
+            \mathbf{v_k} \\
+            \mathbf{a_k}
+        \end{bmatrix} \right) = 
+        \begin{bmatrix}
+            \mathbf{x_k} + \mathbf{v_k}\Delta t + \frac{1}{2}\mathbf{a_k}\Delta t^2 \\
+            \mathbf{v_k} + \mathbf{a_k}\Delta t \\
+            \alpha\mathbf{a_k} + (\beta_TT_k - \beta_BB_k - c_dv_k|v_k|)\Delta t
+        \end{bmatrix}
+    \],
+
+    where $T_k$ and $B_k$ are treated as inputs to the function representing throttle and braking respectively. The parameters $\alpha$, $\beta_T$, $\beta_B$, and $c_d$ were attained using \texttt{scipy.optimize.least\_squares} to optimize the parameters based on residuals of single step predictions from our state transition function $F_x$.
 
     \item \textbf{Apply Kalman Filter and Cluster:} We will essentially just run each point (and maybe each sequence of a driver going through the corner) through the Kalman filter, get the likelihood, and cluster the results.
 \end{enumerate}
